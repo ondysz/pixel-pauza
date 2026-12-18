@@ -5,15 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pixel pauza</title>
 <meta name="claude:search" content="Pixel pauza je krátká hra typu malování podle čísel. Tažením prstu vybarvuješ očíslovaná políčka pixelových obrázků, v kolech po třech malých nebo jednom velkém s až dvaceti barvami, sbíráš komba s násobiči, otevíráš dárky s kyblíkem, bombou a hůlkou a po dokončení obrázek ožije a dostaneš hvězdy, body, levely a nové štětce. Po každém obrázku přijde krátká pauza. Připomíná omalovánky podle čísel a casual pixel art hry.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap">
+<meta name="theme-color" content="#ffd84d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pixel pauza">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" type="image/png" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffd84d,#1d1b25);--board:light-dark(#fffdf7,#2a2733);--cell:light-dark(#efe9da,#38343f);--hl:light-dark(#cdc3ab,#5d566c);--ink:light-dark(#1d1b25,#f6f2e8);--soft:light-dark(#6a614b,#aaa3b6);--acc:#ff4d6d;--sh:light-dark(#dcae22,#121018);--trk:light-dark(#0000001f,#ffffff24)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Fredoka,ui-rounded,Nunito,system-ui,sans-serif;overflow:hidden;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;overscroll-behavior:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 ui-rounded,"SF Pro Rounded",Fredoka,Nunito,system-ui,sans-serif;overflow:hidden;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;overscroll-behavior:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 svg{display:block}
@@ -1616,6 +1622,7 @@ addEventListener('keydown',e=>{
 });
 
 /* ---------- start ---------- */
+if('serviceWorker' in navigator&&location.protocol==='https:'&&location.hostname.endsWith('github.io'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 for(const t of['pointerup','touchend','click'])document.addEventListener(t,()=>{if(S.snd&&(!AC||AC.state!=='running'))audio()},{passive:true});
 const H=window.claude&&window.claude.hot;
 if(H&&H.snapshot)H.snapshot(()=>{syncCur();return S});
